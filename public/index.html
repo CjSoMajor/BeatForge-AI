@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BeatForge AI</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:#0a0a0f;color:white;font-family:'Arial',sans-serif;min-height:100vh;}
+nav{display:flex;justify-content:space-between;align-items:center;padding:20px 30px;border-bottom:1px solid #1e1e2e;}
+.logo{font-size:22px;font-weight:bold;color:#818cf8;}
+.logo span{color:#4f46e5;}
+.nav-links a{color:#aaa;text-decoration:none;margin-left:20px;font-size:14px;}
+.hero{text-align:center;padding:60px 20px 40px;}
+.hero h1{font-size:40px;font-weight:bold;background:linear-gradient(135deg,#818cf8,#4f46e5);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:15px;}
+.hero p{color:#aaa;font-size:17px;max-width:500px;margin:0 auto 40px;}
+.upload-box{background:#13131f;border:2px dashed #4f46e5;border-radius:20px;padding:50px 20px;max-width:600px;margin:0 auto;cursor:pointer;transition:all 0.3s;}
+.upload-box:hover{border-color:#818cf8;background:#1a1a2e;}
+.upload-box h2{font-size:20px;margin-bottom:10px;color:#818cf8;}
+.upload-box p{color:#aaa;font-size:13px;margin-bottom:25px;}
+.btn{background:linear-gradient(135deg,#4f46e5,#818cf8);color:white;border:none;padding:14px 35px;font-size:16px;border-radius:10px;cursor:pointer;}
+.btn-outline{background:transparent;border:2px solid #4f46e5;color:#818cf8;padding:12px 30px;font-size:15px;border-radius:10px;cursor:pointer;margin-left:10px;}
+input[type=file]{display:none;}
+.features{padding:50px 20px;}
+.features h2{text-align:center;color:#818cf8;font-size:24px;margin-bottom:30px;}
+.features-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px;max-width:600px;margin:0 auto;}
+.card{background:#13131f;border:1px solid #1e1e2e;border-radius:15px;padding:25px 15px;text-align:center;transition:border-color 0.3s;}
+.card:hover{border-color:#4f46e5;}
+.card-icon{width:64px;height:64px;margin:0 auto 15px;border-radius:16px;display:flex;align-items:center;justify-content:center;}
+.card h3{font-size:15px;color:#fff;margin-bottom:6px;font-weight:600;}
+.card p{font-size:12px;color:#666;}
+.status{display:none;margin-top:20px;padding:15px;border-radius:10px;font-size:14px;}
+.status.success{background:#0f2d1f;border:1px solid #22c55e;color:#22c55e;display:block;}
+.status.error{background:#2d0f0f;border:1px solid #ef4444;color:#ef4444;display:block;}
+.files-section{max-width:600px;margin:30px auto;padding:0 20px;}
+.files-section h3{color:#818cf8;margin-bottom:15px;}
+.file-item{background:#13131f;border:1px solid #1e1e2e;border-radius:12px;padding:15px;margin-bottom:15px;}
+.file-top{display:flex;align-items:center;gap:12px;margin-bottom:12px;}
+.file-name{font-size:13px;color:#aaa;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.download-btn{background:transparent;border:1px solid #4f46e5;color:#818cf8;padding:6px 12px;border-radius:8px;cursor:pointer;font-size:12px;flex-shrink:0;text-decoration:none;}
+audio{width:100%;height:36px;border-radius:8px;accent-color:#4f46e5;}
+.pricing{text-align:center;padding:50px 20px;}
+.pricing h2{font-size:28px;color:#818cf8;margin-bottom:30px;}
+.plans{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;}
+.plan{background:#13131f;border:1px solid #1e1e2e;border-radius:15px;padding:30px 25px;width:200px;}
+.plan.popular{border-color:#4f46e5;}
+.plan h3{font-size:18px;margin-bottom:10px;}
+.plan .price{font-size:32px;font-weight:bold;color:#818cf8;margin-bottom:5px;}
+.plan .price span{font-size:14px;color:#aaa;}
+.plan ul{list-style:none;margin:15px 0;text-align:left;}
+.plan ul li{font-size:13px;color:#aaa;margin-bottom:8px;}
+.plan ul li::before{content:"✓ ";color:#818cf8;}
+footer{text-align:center;padding:30px;color:#555;font-size:13px;border-top:1px solid #1e1e2e;margin-top:40px;}
+</style>
+</head>
+<body>
+<nav>
+  <div class="logo">Beat<span>Forge</span> AI</div>
+  <div class="nav-links">
+    <a href="#upload">Upload</a>
+    <a href="#features">Features</a>
+    <a href="#pricing">Pricing</a>
+  </div>
+</nav>
+<div class="hero" id="upload">
+  <h1>🎵 BeatForge AI</h1>
+  <p>Upload your stems and let AI mix & master your beats professionally</p>
+  <div class="upload-box" onclick="document.getElementById('fileInput').click()">
+    <h2>Drop Your Stems Here</h2>
+    <p>Supports MP3, WAV, FLAC, AIFF, OGG — up to 100MB</p>
+    <button class="btn" onclick="event.stopPropagation();document.getElementById('fileInput').click()">Choose Files</button>
+    <button class="btn-outline" onclick="event.stopPropagation()">Record Live</button>
+    <input type="file" id="fileInput" multiple accept=".mp3,.wav,.flac,.aiff,.ogg" onchange="uploadFiles(this.files)">
+    <div id="status" class="status"></div>
+  </div>
+</div>
+<div class="files-section" id="filesList"></div>
+<div class="features" id="features">
+  <h2>What BeatForge AI Does</h2>
+  <div class="features-grid">
+    <div class="card">
+      <div class="card-icon" style="background:linear-gradient(135deg,#4f46e5,#818cf8);">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="12" x2="4" y2="20"/><line x1="8" y1="6" x2="8" y2="20"/><line x1="12" y1="9" x2="12" y2="20"/><line x1="16" y1="3" x2="16" y2="20"/><line x1="20" y1="7" x2="20" y2="20"/></svg>
+      </div>
+      <h3>AI Mix</h3><p>Automatic stem balancing</p>
+    </div>
+    <div class="card">
+      <div class="card-icon" style="background:linear-gradient(135deg,#7c3aed,#a855f7);">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z"/><path d="M12 6v6l4 2"/></svg>
+      </div>
+      <h3>Master</h3><p>Professional loudness & clarity</p>
+    </div>
+    <div class="card">
+      <div class="card-icon" style="background:linear-gradient(135deg,#dc2626,#f97316);">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22"/><line x1="2" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22" y2="12"/></svg>
+      </div>
+      <h3>Drums</h3><p>Punch & transient shaping</p>
+    </div>
+    <div class="card">
+      <div class="card-icon" style="background:linear-gradient(135deg,#059669,#10b981);">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+      </div>
+      <h3>Bass</h3><p>Low end tightening</p>
+    </div>
+    <div class="card" style="grid-column:span 2;">
+      <div class="card-icon" style="background:linear-gradient(135deg,#d97706,#fbbf24);margin:0 auto 15px;">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z"/><path d="M8 12h8M12 8v8"/></svg>
+      </div>
+      <h3>Enhance</h3><p>Spatial widening & polish</p>
+    </div>
+  </div>
+</div>
+<div class="pricing" id="pricing">
+  <h2>Simple Pricing</h2>
+  <div class="plans">
+    <div class="plan">
+      <h3>Free</h3>
+      <div class="price">$0<span>/mo</span></div>
+      <ul><li>3 uploads/month</li><li>Basic mix</li><li>MP3 export</li></ul>
+      <button class="btn-outline">Get Started</button>
+    </div>
+    <div class="plan popular">
+      <h3>Pro ⚡</h3>
+      <div class="price">$19<span>/mo</span></div>
+      <ul><li>Unlimited uploads</li><li>AI mix & master</li><li>WAV export</li><li>Priority processing</li></ul>
+      <button class="btn">Go Pro</button>
+    </div>
+    <div class="plan">
+      <h3>Studio</h3>
+      <div class="price">$49<span>/mo</span></div>
+      <ul><li>Everything in Pro</li><li>Stem separation</li><li>API access</li><li>Team seats</li></ul>
+      <button class="btn-outline">Contact Us</button>
+    </div>
+  </div>
+</div>
+<footer>© 2026 BeatForge AI — Built for Beat Makers</footer>
+<script>
+async function uploadFiles(files) {
+  if (!files.length) return;
+  const status = document.getElementById('status');
+  status.className = 'status';
+  status.textContent = '⏳ Uploading stems...';
+  status.style.display = 'block';
+  const formData = new FormData();
+  for (let f of files) formData.append('stems', f);
+  try {
+    const res = await fetch('/upload', { method: 'POST', body: formData });
+    const data = await res.json();
+    if (data.success) {
+      status.className = 'status success';
+      status.textContent = '✅ ' + data.files.length + ' stem(s) uploaded!';
+      loadFiles();
+    } else {
+      status.className = 'status error';
+      status.textContent = '❌ ' + (data.error || 'Upload failed');
+    }
+  } catch(e) {
+    status.className = 'status error';
+    status.textContent = '❌ Connection error.';
+  }
+}
+async function loadFiles() {
+  try {
+    const res = await fetch('/files');
+    const files = await res.json();
+    const list = document.getElementById('filesList');
+    if (!files.length) { list.innerHTML = ''; return; }
+    list.innerHTML = '<h3>📁 Uploaded Stems</h3>' +
+      files.map(f => `
+        <div class="file-item">
+          <div class="file-top">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#818cf8" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+            <span class="file-name">${f.name}</span>
+            <a href="/stream/${f.name}" download class="download-btn">⬇ Save</a>
+          </div>
+          <audio controls src="/stream/${f.name}"></audio>
+        </div>
+      `).join('');
+  } catch(e) {}
+}
+loadFiles();
+</script>
+</body>
+</html>
